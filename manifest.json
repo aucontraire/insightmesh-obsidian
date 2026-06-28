@@ -1,11 +1,10 @@
 {
-	"id": "sample-plugin",
-	"name": "Sample Plugin",
+	"id": "insightmesh-viewer",
+	"name": "InsightMesh Viewer",
 	"version": "1.0.0",
 	"minAppVersion": "1.0.0",
-	"description": "Demonstrates some of the capabilities of the Obsidian API.",
-	"author": "Obsidian",
-	"authorUrl": "https://obsidian.md",
-	"fundingUrl": "https://obsidian.md/pricing",
+	"description": "Read-only viewer for InsightMesh provenance: the conversations, checkpoints, decisions, and diffs behind each generated wiki page.",
+	"author": "aucontraire",
+	"authorUrl": "https://github.com/aucontraire",
 	"isDesktopOnly": false
 }
