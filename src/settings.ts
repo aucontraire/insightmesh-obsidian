@@ -1,18 +1,18 @@
 import { App, PluginSettingTab, Setting } from 'obsidian';
-import MyPlugin from './main';
+import InsightMeshViewerPlugin from './main';
 
-export interface MyPluginSettings {
+export interface InsightMeshViewerSettings {
 	mySetting: string;
 }
 
-export const DEFAULT_SETTINGS: MyPluginSettings = {
+export const DEFAULT_SETTINGS: InsightMeshViewerSettings = {
 	mySetting: 'default',
 };
 
-export class SampleSettingTab extends PluginSettingTab {
-	plugin: MyPlugin;
+export class InsightMeshViewerSettingTab extends PluginSettingTab {
+	plugin: InsightMeshViewerPlugin;
 
-	constructor(app: App, plugin: MyPlugin) {
+	constructor(app: App, plugin: InsightMeshViewerPlugin) {
 		super(app, plugin);
 		this.plugin = plugin;
 	}
