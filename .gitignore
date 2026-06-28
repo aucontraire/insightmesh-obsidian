@@ -20,3 +20,19 @@ data.json
 
 # Exclude macOS Finder (System Explorer) View States
 .DS_Store
+
+# Claude Code local config and context (keep the plugin repo clean)
+.claude/
+CLAUDE.md
+
+# GitHub spec-kit scaffolding and generated specs
+.specify/
+specs/
+.github/prompts/
+
+# Other agent context files dropped by spec-kit (AGENTS.md is intentionally kept tracked)
+GEMINI.md
+QWEN.md
+.gemini/
+.cursor/
+.windsurf/
