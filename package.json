@@ -1,7 +1,7 @@
 {
-	"name": "obsidian-sample-plugin",
-	"version": "1.0.0",
-	"description": "This is a sample plugin for Obsidian (https://obsidian.md)",
+	"name": "insightmesh-viewer",
+	"version": "0.1.0",
+	"description": "Read-only Obsidian viewer for InsightMesh provenance.",
 	"main": "main.js",
 	"type": "module",
 	"scripts": {

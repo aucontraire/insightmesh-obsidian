@@ -6,6 +6,7 @@ import {
 	SUPPORTED_SCHEMA_VERSION,
 } from '../provenance/contract';
 import { capitalize, formatTimestamp, providerLabel } from '../provenance/format';
+import { RawTextModal } from './RawTextModal';
 
 // Readable detail view for a single checkpoint (FR-005, FR-006, FR-007).
 // Renders rationale as markdown and never shows the raw record as the primary view.
@@ -154,6 +155,16 @@ export class CheckpointDetailModal extends Modal {
 			this.close();
 			return;
 		}
+
+		// Session logs and cursors live under dot-folders (.logs/) that Obsidian
+		// does not index as notes, so there is no TFile to open. Read the file
+		// directly (read-only) and show its content in a modal instead.
+		if (await this.app.vault.adapter.exists(path)) {
+			const text = await this.app.vault.adapter.read(path);
+			new RawTextModal(this.app, path, text).open();
+			return;
+		}
+
 		new Notice(`Cannot open: ${path}`);
 	}
 }

@@ -79,21 +79,31 @@
 	padding-left: var(--size-4-4);
 }
 
-/* Action links rendered as buttons so they are keyboard-reachable (FR-021). */
-.im-link-button {
+/* Action links rendered as buttons so they are keyboard-reachable (FR-021).
+   Scoped under the container classes to out-specify Obsidian's button styles. */
+.insightmesh-provenance button.im-link-button,
+.insightmesh-checkpoint-detail button.im-link-button {
 	background: none;
 	border: none;
+	box-shadow: none;
 	padding: 0;
 	margin: 0;
+	width: auto;
+	height: auto;
 	font: inherit;
+	line-height: var(--line-height-tight);
 	color: var(--link-color);
 	cursor: pointer;
 	text-align: left;
-	box-shadow: none;
 }
 
-.im-link-button:hover {
+.insightmesh-provenance button.im-link-button:hover,
+.insightmesh-checkpoint-detail button.im-link-button:hover {
 	text-decoration: underline;
+}
+
+.insightmesh-provenance .im-checkpoint-items li {
+	margin-bottom: var(--size-2-2);
 }
 
 .insightmesh-provenance .im-compare {
@@ -121,6 +131,18 @@
 
 .insightmesh-diff h3 {
 	margin-top: 0;
+}
+
+.insightmesh-raw h3 {
+	margin-top: 0;
+}
+
+.insightmesh-raw .im-raw {
+	white-space: pre-wrap;
+	word-break: break-word;
+	max-height: 60vh;
+	overflow: auto;
+	font-size: var(--font-ui-smaller);
 }
 
 .insightmesh-checkpoint-detail .im-cp-meta,
