@@ -173,25 +173,43 @@
 	margin-top: 0;
 }
 
-.insightmesh-raw h3 {
-	margin-top: 0;
-}
-
-.insightmesh-raw .im-raw {
-	white-space: pre-wrap;
-	word-break: break-word;
-	max-height: 60vh;
-	overflow: auto;
-	font-size: var(--font-ui-smaller);
-}
-
-.insightmesh-checkpoint-detail .im-cp-meta,
-.insightmesh-checkpoint-detail .im-decision-meta,
-.insightmesh-checkpoint-detail .im-signals {
+.insightmesh-checkpoint-detail .im-cp-meta {
 	display: grid;
 	grid-template-columns: auto 1fr;
 	gap: var(--size-2-1) var(--size-4-2);
 	margin: 0 0 var(--size-4-2) 0;
+}
+
+/* The shared decision renderer (decisionView.ts) appears in both the checkpoint
+   detail and the run log, so its key/value grid and separators are not scoped to
+   a container; both surfaces render decisions identically (FR-009). */
+.im-decision-meta,
+.im-signals {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: var(--size-2-1) var(--size-4-2);
+	margin: 0 0 var(--size-4-2) 0;
+}
+
+/* Label-style keys: the term reads as a small muted label so the value stands
+   out, consistently across the run log, cursor, and decision/signals blocks. */
+.im-cp-meta dt,
+.im-run-meta dt,
+.im-cursor-meta dt,
+.im-decision-meta dt,
+.im-signals dt {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	letter-spacing: 0.03em;
+	align-self: baseline;
+}
+
+.im-cp-meta dd,
+.im-run-meta dd,
+.im-cursor-meta dd,
+.im-decision-meta dd,
+.im-signals dd {
+	color: var(--text-normal);
 }
 
 .insightmesh-checkpoint-detail dt {
@@ -203,20 +221,23 @@
 	word-break: break-word;
 }
 
-.insightmesh-checkpoint-detail .im-decision {
+.im-decision {
 	padding: var(--size-4-2) 0;
 	border-top: 1px solid var(--background-modifier-border);
 }
 
 .insightmesh-checkpoint-detail .im-field-label {
-	color: var(--text-muted);
+	color: var(--text-normal);
 	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-semibold);
 	text-transform: uppercase;
 	letter-spacing: 0.05em;
-	margin: var(--size-4-2) 0 var(--size-2-1) 0;
+	margin: var(--size-4-3) 0 var(--size-2-2) 0;
+	padding-bottom: var(--size-2-1);
+	border-bottom: 1px solid var(--background-modifier-border);
 }
 
-.insightmesh-checkpoint-detail .im-rationale {
+.im-rationale {
 	margin-bottom: var(--size-4-2);
 }
 
@@ -237,5 +258,222 @@
 }
 
 .insightmesh-checkpoint-detail .im-empty {
+	color: var(--text-muted);
+}
+
+/* Source-log views (v0.3): run log + cursor. Shared raw block, status badges,
+   and the Show raw toggle reuse the existing aesthetic and host CSS variables. */
+
+.insightmesh-run-log .im-raw,
+.insightmesh-cursor .im-raw {
+	white-space: pre-wrap;
+	word-break: break-word;
+	max-height: 60vh;
+	overflow: auto;
+	font-size: var(--font-ui-smaller);
+}
+
+.insightmesh-run-log button.im-raw-toggle,
+.insightmesh-cursor button.im-raw-toggle {
+	background: none;
+	border: none;
+	box-shadow: none;
+	padding: 0;
+	margin: 0 0 var(--size-4-2) 0;
+	width: auto;
+	height: auto;
+	font: inherit;
+	color: var(--link-color);
+	cursor: pointer;
+}
+
+.insightmesh-run-log button.im-raw-toggle:hover,
+.insightmesh-cursor button.im-raw-toggle:hover {
+	text-decoration: underline;
+}
+
+.insightmesh-run-log .im-field-label,
+.insightmesh-cursor .im-field-label {
+	color: var(--text-normal);
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-semibold);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	margin: var(--size-4-3) 0 var(--size-2-2) 0;
+	padding-bottom: var(--size-2-1);
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.insightmesh-run-log .im-run-meta,
+.insightmesh-run-log .im-agent-meta,
+.insightmesh-cursor .im-cursor-meta {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: var(--size-2-1) var(--size-4-2);
+	margin: 0 0 var(--size-4-2) 0;
+}
+
+.insightmesh-run-log dt,
+.insightmesh-cursor dt {
+	color: var(--text-muted);
+}
+
+.insightmesh-run-log dd,
+.insightmesh-cursor dd {
+	margin: 0;
+	word-break: break-word;
+}
+
+/* Status badge: color comes only from host variables so it survives themes. */
+.im-badge {
+	display: inline-block;
+	padding: 0 var(--size-2-2);
+	border-radius: var(--radius-s);
+	font-size: var(--font-ui-smaller);
+	background: var(--background-secondary);
+}
+
+.im-badge-ok {
+	color: var(--text-success);
+}
+
+.im-badge-warn {
+	color: var(--text-warning);
+}
+
+.im-badge-error {
+	color: var(--text-error);
+}
+
+.im-badge-neutral {
+	color: var(--text-muted);
+}
+
+.insightmesh-run-log .im-run-header,
+.insightmesh-cursor .im-cursor-header {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2);
+	margin-bottom: var(--size-4-2);
+}
+
+.insightmesh-run-log .im-run-header .im-field-label,
+.insightmesh-cursor .im-cursor-header .im-field-label {
+	margin: 0;
+	padding-bottom: 0;
+	border-bottom: none;
+}
+
+.insightmesh-run-log .im-run-pages,
+.insightmesh-run-log .im-run-errors {
+	margin: 0 0 var(--size-4-2) 0;
+	padding-left: var(--size-4-4);
+}
+
+.insightmesh-run-log .im-path-note,
+.insightmesh-run-log .im-run-error-agent {
+	color: var(--text-muted);
+}
+
+.insightmesh-run-log .im-agent {
+	padding: var(--size-4-2) 0;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.insightmesh-run-log .im-agent-head {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2);
+}
+
+.insightmesh-run-log .im-agent-name {
+	font-weight: var(--font-semibold);
+}
+
+.insightmesh-run-log .im-agent-duration {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+.insightmesh-run-log .im-agent-error {
+	color: var(--text-error);
+	margin-top: var(--size-2-1);
+}
+
+.insightmesh-cursor .im-topic-cards {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-2-2);
+}
+
+.insightmesh-cursor .im-topic-card {
+	padding: var(--size-2-3) var(--size-4-2);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s);
+	background: var(--background-secondary);
+}
+
+.insightmesh-cursor .im-topic-title {
+	font-weight: var(--font-semibold);
+}
+
+.insightmesh-cursor .im-topic-gist {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+.insightmesh-cursor .im-cursor-secondary {
+	margin-top: var(--size-4-2);
+}
+
+.insightmesh-run-log .im-empty,
+.insightmesh-cursor .im-empty {
+	color: var(--text-muted);
+}
+
+/* Run-log per-agent drill-down (v0.3 US3): drafts with expandable content,
+   recorded topics, results, and cross-links. */
+
+.insightmesh-run-log .im-draft {
+	padding: var(--size-2-3) 0;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.insightmesh-run-log .im-draft-title {
+	font-weight: var(--font-semibold);
+}
+
+.insightmesh-run-log .im-draft-meta {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	margin: var(--size-2-1) 0;
+}
+
+.insightmesh-run-log .im-draft-content summary {
+	cursor: pointer;
+	color: var(--text-muted);
+}
+
+.insightmesh-run-log .im-draft-full {
+	margin-top: var(--size-2-2);
+}
+
+.insightmesh-run-log .im-run-topics,
+.insightmesh-run-log .im-run-results,
+.insightmesh-run-log .im-run-crosslinks {
+	margin: 0 0 var(--size-4-2) 0;
+	padding-left: var(--size-4-4);
+}
+
+.insightmesh-run-log .im-run-crosslinks li {
+	margin-bottom: var(--size-2-1);
+}
+
+.insightmesh-run-log .im-agent-input {
+	margin-top: var(--size-2-2);
+}
+
+.insightmesh-run-log .im-agent-input summary {
+	cursor: pointer;
 	color: var(--text-muted);
 }

@@ -13,7 +13,7 @@ You generate the provenance data by running [insightmesh-core](https://github.co
 - **Readable checkpoint detail**: each editor decision with its rationale rendered as markdown, confidence, action, exchanges, and signals, plus a friendly provider label (Claude, ChatGPT, or Local transcript) and the models used.
 - **Checkpoint list**: every checkpoint that touched the page, across all conversations, time-ordered.
 - **Snapshot diff**: a GitHub-style unified diff between the two most recent recorded versions of the page, with collapsed hunks and old/new line numbers.
-- **Click-through** from a checkpoint to its source session log and cursor.
+- **Run log and cursor views**: click a checkpoint's source links to open a structured run log (the pipeline trace of what each agent did during the batch, including drafts that did not land) and a readable cursor (status, checkpoint number, last-updated time, and the topics-covered digest), each with a Show raw toggle.
 
 ## Screenshots
 
@@ -73,6 +73,8 @@ The snapshot diff is the only feature that reaches outside the Vault API: it run
 
 A future core schema change would trigger a coordinated plugin release.
 
+The run-log and cursor views support the insightmesh-core session-log and cursor shape as of core v0.5.0. These are informal artifacts (the session log is unversioned), so a future core change to them may require a plugin update; the views parse defensively and fall back to Show raw when a field is missing or unexpected.
+
 ## Settings
 
 - **History location**: vault-relative path to the provenance history (default `InsightMesh/.history`).
@@ -91,7 +93,7 @@ A future core schema change would trigger a coordinated plugin release.
 v0.1 is intentionally small. Known limitations and planned improvements:
 
 - Desktop only; mobile support is out of scope for v0.1.
-- Source logs and cursors open as raw JSON in a read-only modal; a friendlier rendering is planned.
+- The run-log and cursor views consume informal core artifacts; if a future core version changes their shape, the structured view degrades to Show raw until the plugin is updated.
 - The drift flag reports divergence but does not offer to reconcile, by design (the plugin is read-only).
 - Not yet in the community plugin registry; install via BRAT during the beta.
 - Planned for later versions: a cross-conversation timeline, filtering by confidence or action, and search across checkpoints.

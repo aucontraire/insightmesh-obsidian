@@ -1,6 +1,6 @@
 {
 	"name": "insightmesh-viewer",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "Read-only Obsidian viewer for InsightMesh provenance.",
 	"main": "main.js",
 	"type": "module",
