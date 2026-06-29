@@ -86,6 +86,17 @@ A future core schema change would trigger a coordinated plugin release.
 - **The diff reports git is unavailable**: install `git` and make sure it is on your PATH. The diff is the only feature that needs it.
 - **Wrong or missing data after moving the history**: set the correct path in the plugin settings if your history is not at the default `InsightMesh/.history`.
 
+## Limitations and roadmap
+
+v0.1 is intentionally small. Known limitations and planned improvements:
+
+- Desktop only; mobile support is out of scope for v0.1.
+- The snapshot diff shows the whole page as context rather than collapsing unchanged regions into hunks. A hunked diff is planned.
+- Source logs and cursors open as raw JSON in a read-only modal; a friendlier rendering is planned.
+- The drift flag reports divergence but does not offer to reconcile, by design (the plugin is read-only).
+- Not yet in the community plugin registry; install via BRAT during the beta.
+- Planned for later versions: a cross-conversation timeline, filtering by confidence or action, and search across checkpoints.
+
 ## Development
 
 ```bash
@@ -101,6 +112,10 @@ For live development, symlink this repo into a vault at `<vault>/.obsidian/plugi
 ## Acknowledgements
 
 Thanks to [obsidian-sample-plugin](https://github.com/obsidianmd/obsidian-sample-plugin) and [obsidian-git](https://github.com/Vinzent03/obsidian-git) for showing what good Obsidian plugin code looks like.
+
+## Contributing
+
+Issues and feature requests are welcome at the [issue tracker](https://github.com/aucontraire/insightmesh-obsidian/issues). Note that the provenance data format is owned by insightmesh-core, so a problem with the underlying data may belong in that project's tracker.
 
 ## License
 
