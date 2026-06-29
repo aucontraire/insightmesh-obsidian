@@ -12,35 +12,35 @@ export interface ParseResult<T> {
 	error?: string;
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function isString(value: unknown): value is string {
+export function isString(value: unknown): value is string {
 	return typeof value === 'string';
 }
 
-function isNumber(value: unknown): value is number {
+export function isNumber(value: unknown): value is number {
 	return typeof value === 'number' && !Number.isNaN(value);
 }
 
-function isStringArray(value: unknown): value is string[] {
+export function isStringArray(value: unknown): value is string[] {
 	return Array.isArray(value) && value.every(isString);
 }
 
-function asString(value: unknown, fallback = ''): string {
+export function asString(value: unknown, fallback = ''): string {
 	return isString(value) ? value : fallback;
 }
 
-function asNumber(value: unknown, fallback = 0): number {
+export function asNumber(value: unknown, fallback = 0): number {
 	return isNumber(value) ? value : fallback;
 }
 
-function asStringArray(value: unknown): string[] {
+export function asStringArray(value: unknown): string[] {
 	return isStringArray(value) ? value : [];
 }
 
-function asArray(value: unknown): unknown[] {
+export function asArray(value: unknown): unknown[] {
 	return Array.isArray(value) ? (value as unknown[]) : [];
 }
 
@@ -74,10 +74,13 @@ function parseExchange(raw: unknown): ExchangeRecord {
 	};
 }
 
-function parseDecision(raw: unknown): EditorDecision {
+export function parseDecision(raw: unknown): EditorDecision {
 	const r = isRecord(raw) ? raw : {};
 	return {
-		file: asString(r.file),
+		// The checkpoint contract uses `file`; the informal session-log decision
+		// uses `draft_title`. Fall back so the shared renderer (FR-009) shows a
+		// heading in both cases.
+		file: asString(r.file) || asString(r.draft_title),
 		action: asString(r.action),
 		confidence: asString(r.confidence),
 		rationale: asString(r.rationale),
