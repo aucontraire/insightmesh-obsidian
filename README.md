@@ -27,7 +27,7 @@ A checkpoint rendered as a readable view: the decision, its rationale, the signa
 
 A unified diff between two recorded versions of a page:
 
-<img src="assets/diff.png" alt="A snapshot diff with the added lines highlighted" width="460">
+<img src="assets/diff.png" alt="A GitHub-style snapshot diff with collapsed hunks and old and new line numbers" width="460">
 
 ## Requirements
 
