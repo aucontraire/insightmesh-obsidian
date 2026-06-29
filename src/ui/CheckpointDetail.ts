@@ -137,12 +137,11 @@ export class CheckpointDetailModal extends Modal {
 				continue;
 			}
 			const path = target.path;
-			const link = section.createEl('a', {
-				cls: 'im-link',
+			const link = section.createEl('button', {
+				cls: 'im-link-button im-link',
 				text: target.label,
 			});
-			link.addEventListener('click', (evt) => {
-				evt.preventDefault();
+			link.addEventListener('click', () => {
 				void this.openPath(path);
 			});
 		}

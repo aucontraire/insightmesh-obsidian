@@ -150,14 +150,13 @@ export class ProvenanceView extends ItemView {
 		const list = el.createEl('ul', { cls: 'im-checkpoint-items' });
 		for (const touch of touches) {
 			const item = list.createEl('li');
-			const link = item.createEl('a', {
-				cls: 'im-checkpoint-link',
+			const link = item.createEl('button', {
+				cls: 'im-link-button im-checkpoint-link',
 				text: `${touch.checkpoint.checkpoint_id} (${formatTimestamp(
 					touch.checkpoint.timestamp,
 				)})`,
 			});
-			link.addEventListener('click', (evt) => {
-				evt.preventDefault();
+			link.addEventListener('click', () => {
 				new CheckpointDetailModal(
 					this.plugin,
 					touch.checkpoint,
