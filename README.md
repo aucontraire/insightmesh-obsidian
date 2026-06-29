@@ -37,13 +37,19 @@ A unified diff between two recorded versions of a page:
 
 ## Install
 
-This plugin is in beta and not yet in the community plugin registry.
+### Community plugins (recommended)
 
-### BRAT (recommended)
+1. In Obsidian, open Settings, then Community plugins.
+2. Select Browse, search for "InsightMesh Viewer", and Install.
+3. Enable "InsightMesh Viewer".
+
+### BRAT (for pre-release builds)
+
+To track the latest build before it reaches the registry:
 
 1. Install BRAT from Community plugins.
 2. In BRAT settings, choose "Add Beta Plugin" and paste: `aucontraire/insightmesh-obsidian`
-3. Enable "InsightMesh Viewer" in Community plugins.
+3. Enable "InsightMesh Viewer".
 
 ### Manual
 
@@ -97,12 +103,11 @@ The run-log and cursor views support the insightmesh-core session-log and cursor
 
 ## Limitations and roadmap
 
-v0.1 is intentionally small. Known limitations and planned improvements:
+The plugin is intentionally small. Known limitations and planned improvements:
 
-- Desktop only; mobile support is out of scope for v0.1.
+- Desktop only; mobile support is out of scope for now.
 - The run-log and cursor views consume informal core artifacts; if a future core version changes their shape, the structured view degrades to Show raw until the plugin is updated.
 - The drift flag reports divergence but does not offer to reconcile, by design (the plugin is read-only).
-- Not yet in the community plugin registry; install via BRAT during the beta.
 - Planned for later versions: a cross-conversation timeline, filtering by confidence or action, and search across checkpoints.
 
 ## Development
