@@ -111,22 +111,62 @@
 }
 
 .im-diff {
-	white-space: pre-wrap;
-	word-break: break-word;
+	font-family: var(--font-monospace);
 	font-size: var(--font-ui-smaller);
 	margin: 0;
 }
 
-.im-diff .im-diff-add {
+.im-diff-line {
+	display: flex;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.im-diff-gutter {
+	flex: 0 0 auto;
+	user-select: none;
+	color: var(--text-faint);
+	text-align: right;
+	padding-right: var(--size-4-2);
+}
+
+.im-diff-num {
+	display: inline-block;
+	min-width: 2.5em;
+	padding: 0 var(--size-2-1);
+}
+
+.im-diff-sign {
+	flex: 0 0 auto;
+	width: 1ch;
+	user-select: none;
+	color: var(--text-faint);
+}
+
+.im-diff-text {
+	flex: 1 1 auto;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.im-diff-add .im-diff-text {
 	color: var(--text-success);
 }
 
-.im-diff .im-diff-del {
+.im-diff-del .im-diff-text {
 	color: var(--text-error);
 }
 
-.im-diff .im-diff-ctx {
+.im-diff-ctx .im-diff-text {
+	color: var(--text-normal);
+}
+
+.im-diff-sep {
+	padding: var(--size-2-1) 0 var(--size-2-1) var(--size-4-4);
 	color: var(--text-muted);
+	background: var(--background-secondary);
+	font-style: italic;
+	user-select: none;
 }
 
 .insightmesh-diff h3 {

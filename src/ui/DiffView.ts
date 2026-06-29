@@ -1,31 +1,57 @@
 import { App, Modal } from 'obsidian';
-import { diffLines } from 'diff';
+import { buildDiffModel } from '../provenance/diffModel';
 
-// Render a unified line diff into a container, additions and removals
-// distinguishable (FR-010).
+// Render a GitHub-style unified diff: collapsed hunks with a line-number gutter
+// and friendly separators. All content is built as text (FR-014); no HTML is
+// injected, so untrusted snapshot content renders as inert text.
 export function renderDiff(
 	container: HTMLElement,
 	oldText: string,
 	newText: string,
 ): void {
 	container.empty();
-	const pre = container.createEl('pre', { cls: 'im-diff' });
 
-	for (const part of diffLines(oldText, newText)) {
-		const cls = part.added
-			? 'im-diff-add'
-			: part.removed
-				? 'im-diff-del'
-				: 'im-diff-ctx';
-		const prefix = part.added ? '+' : part.removed ? '-' : ' ';
+	const model = buildDiffModel(oldText, newText);
+	if (model.identical) {
+		container.createEl('p', {
+			cls: 'im-empty',
+			text: 'No differences between the two versions.',
+		});
+		return;
+	}
 
-		const lines = part.value.split('\n');
-		if (lines.length > 0 && lines[lines.length - 1] === '') {
-			lines.pop();
+	const root = container.createDiv({ cls: 'im-diff' });
+	for (const row of model.rows) {
+		if (row.type === 'separator') {
+			const sep = root.createDiv({ cls: 'im-diff-sep' });
+			const plural = row.hiddenLines === 1 ? 'line' : 'lines';
+			sep.setText(
+				`${row.hiddenLines} unchanged ${plural} (around line ${row.newStart})`,
+			);
+			continue;
 		}
-		for (const line of lines) {
-			pre.createEl('div', { cls, text: `${prefix}${line}` });
-		}
+
+		const kindCls =
+			row.kind === 'add'
+				? 'im-diff-add'
+				: row.kind === 'del'
+					? 'im-diff-del'
+					: 'im-diff-ctx';
+		const line = root.createDiv({ cls: `im-diff-line ${kindCls}` });
+
+		const gutter = line.createSpan({ cls: 'im-diff-gutter' });
+		gutter.createSpan({
+			cls: 'im-diff-num',
+			text: row.oldLine === null ? '' : String(row.oldLine),
+		});
+		gutter.createSpan({
+			cls: 'im-diff-num',
+			text: row.newLine === null ? '' : String(row.newLine),
+		});
+
+		const sign = row.kind === 'add' ? '+' : row.kind === 'del' ? '-' : ' ';
+		line.createSpan({ cls: 'im-diff-sign', text: sign });
+		line.createSpan({ cls: 'im-diff-text', text: row.text });
 	}
 }
 
