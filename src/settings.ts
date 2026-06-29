@@ -1,12 +1,16 @@
 import { App, PluginSettingTab, Setting } from 'obsidian';
 import InsightMeshViewerPlugin from './main';
 
+export type DiffDisplay = 'inline' | 'modal';
+
 export interface InsightMeshViewerSettings {
-	mySetting: string;
+	historyPath: string;
+	diffDisplay: DiffDisplay;
 }
 
 export const DEFAULT_SETTINGS: InsightMeshViewerSettings = {
-	mySetting: 'default',
+	historyPath: 'InsightMesh/.history',
+	diffDisplay: 'inline',
 };
 
 export class InsightMeshViewerSettingTab extends PluginSettingTab {
@@ -19,18 +23,33 @@ export class InsightMeshViewerSettingTab extends PluginSettingTab {
 
 	display(): void {
 		const { containerEl } = this;
-
 		containerEl.empty();
 
 		new Setting(containerEl)
-			.setName('Settings #1')
-			.setDesc("It's a secret")
+			.setName('History location')
+			.setDesc('Vault-relative path to the provenance history folder.')
 			.addText((text) =>
 				text
-					.setPlaceholder('Enter your secret')
-					.setValue(this.plugin.settings.mySetting)
+					.setPlaceholder(DEFAULT_SETTINGS.historyPath)
+					.setValue(this.plugin.settings.historyPath)
 					.onChange(async (value) => {
-						this.plugin.settings.mySetting = value;
+						this.plugin.settings.historyPath =
+							value.trim() || DEFAULT_SETTINGS.historyPath;
+						await this.plugin.saveSettings();
+					}),
+			);
+
+		new Setting(containerEl)
+			.setName('Diff display')
+			.setDesc('Where to show the snapshot diff.')
+			.addDropdown((dropdown) =>
+				dropdown
+					.addOption('inline', 'Inline panel')
+					.addOption('modal', 'Modal')
+					.setValue(this.plugin.settings.diffDisplay)
+					.onChange(async (value) => {
+						this.plugin.settings.diffDisplay =
+							value === 'modal' ? 'modal' : 'inline';
 						await this.plugin.saveSettings();
 					}),
 			);

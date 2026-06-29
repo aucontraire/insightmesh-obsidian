@@ -1,8 +1,59 @@
-/*
+.insightmesh-provenance {
+	padding: 0 var(--size-4-2);
+}
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
+.insightmesh-provenance h4 {
+	margin-bottom: var(--size-4-2);
+}
 
-If your plugin does not need CSS, delete this file.
+.insightmesh-provenance .im-page-title {
+	font-weight: var(--font-bold);
+	margin-bottom: var(--size-4-2);
+}
 
-*/
+.insightmesh-provenance .im-empty {
+	color: var(--text-muted);
+}
+
+.insightmesh-provenance .im-summary {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: var(--size-2-1) var(--size-4-2);
+	margin: 0;
+}
+
+.insightmesh-provenance .im-summary dt {
+	color: var(--text-muted);
+}
+
+.insightmesh-provenance .im-summary dd {
+	margin: 0;
+	word-break: break-word;
+}
+
+.insightmesh-provenance .im-checkpoint-info {
+	margin-top: var(--size-4-3);
+}
+
+.insightmesh-provenance .im-checkpoint-time {
+	color: var(--text-muted);
+	margin-bottom: var(--size-2-2);
+}
+
+.insightmesh-provenance .im-drift {
+	padding: var(--size-4-2);
+	border-radius: var(--radius-s);
+	background: var(--background-secondary);
+}
+
+.insightmesh-provenance .im-drift-aligned {
+	color: var(--text-muted);
+}
+
+.insightmesh-provenance .im-drift-diverged {
+	border-left: 3px solid var(--text-warning);
+}
+
+.insightmesh-provenance .im-error {
+	color: var(--text-error);
+}

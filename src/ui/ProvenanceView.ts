@@ -1,0 +1,146 @@
+import { ItemView, WorkspaceLeaf } from 'obsidian';
+import type InsightMeshViewerPlugin from '../main';
+import { ProvenanceSummary } from '../provenance/contract';
+import { isProvenanceSummary } from '../provenance/guards';
+import { findDecisionForPage, readCheckpoint } from '../provenance/history';
+import { capitalize, formatTimestamp } from '../provenance/format';
+
+export const PROVENANCE_VIEW_TYPE = 'insightmesh-provenance-view';
+
+export class ProvenanceView extends ItemView {
+	private readonly plugin: InsightMeshViewerPlugin;
+	// Guards against a slow async load overwriting a newer render.
+	private renderToken = 0;
+
+	constructor(leaf: WorkspaceLeaf, plugin: InsightMeshViewerPlugin) {
+		super(leaf);
+		this.plugin = plugin;
+	}
+
+	getViewType(): string {
+		return PROVENANCE_VIEW_TYPE;
+	}
+
+	getDisplayText(): string {
+		return 'Provenance';
+	}
+
+	getIcon(): string {
+		return 'git-branch';
+	}
+
+	async onOpen(): Promise<void> {
+		this.render();
+		this.registerEvent(
+			this.app.workspace.on('file-open', () => this.render()),
+		);
+	}
+
+	async onClose(): Promise<void> {}
+
+	private render(): void {
+		const token = ++this.renderToken;
+		const root = this.contentEl;
+		root.empty();
+		root.addClass('insightmesh-provenance');
+		root.createEl('h4', { text: 'Provenance' });
+
+		const file = this.app.workspace.getActiveFile();
+		if (!file) {
+			root.createEl('p', { cls: 'im-empty', text: 'No active note.' });
+			return;
+		}
+
+		root.createEl('div', { cls: 'im-page-title', text: file.basename });
+
+		const frontmatter = this.app.metadataCache.getFileCache(file)?.frontmatter;
+		const provenance: unknown = frontmatter?.provenance;
+		if (!isProvenanceSummary(provenance)) {
+			root.createEl('p', {
+				cls: 'im-empty',
+				text: 'No provenance for this page.',
+			});
+			return;
+		}
+
+		this.renderSummary(root, provenance);
+
+		const checkpointEl = root.createDiv({ cls: 'im-checkpoint-info' });
+		checkpointEl.setText('Loading latest checkpoint...');
+		void this.renderCheckpointInfo(checkpointEl, provenance, file.path, token);
+	}
+
+	private renderSummary(root: HTMLElement, summary: ProvenanceSummary): void {
+		const list = root.createEl('dl', { cls: 'im-summary' });
+		this.addRow(list, 'Latest action', capitalize(summary.latest_action));
+		this.addRow(list, 'Confidence', capitalize(summary.latest_confidence));
+		this.addRow(list, 'Total edits', String(summary.total_edits));
+		this.addRow(list, 'Exchanges', String(summary.exchange_count));
+		this.addRow(
+			list,
+			'Conversations',
+			summary.conversations.length > 0
+				? summary.conversations.join(', ')
+				: 'none recorded',
+		);
+	}
+
+	private addRow(list: HTMLElement, label: string, value: string): void {
+		list.createEl('dt', { text: label });
+		list.createEl('dd', { text: value });
+	}
+
+	private async renderCheckpointInfo(
+		el: HTMLElement,
+		summary: ProvenanceSummary,
+		pagePath: string,
+		token: number,
+	): Promise<void> {
+		const result = await readCheckpoint(this.app, summary.latest_checkpoint);
+		// A newer render started while we were reading; abandon this update.
+		if (token !== this.renderToken) {
+			return;
+		}
+
+		el.empty();
+		if (!result.ok || !result.value) {
+			el.addClass('im-error');
+			el.setText(
+				`Latest checkpoint unavailable: ${result.error ?? 'unknown error'}`,
+			);
+			return;
+		}
+
+		const checkpoint = result.value;
+		el.createEl('div', {
+			cls: 'im-checkpoint-time',
+			text: `Latest checkpoint: ${formatTimestamp(checkpoint.timestamp)}`,
+		});
+
+		const decision = findDecisionForPage(checkpoint, pagePath);
+		const driftEl = el.createDiv({ cls: 'im-drift' });
+		if (!decision) {
+			driftEl.addClass('im-drift-unknown');
+			driftEl.setText('Latest checkpoint does not reference this page.');
+			return;
+		}
+
+		const diverged: string[] = [];
+		if (decision.action !== summary.latest_action) {
+			diverged.push('action');
+		}
+		if (decision.confidence !== summary.latest_confidence) {
+			diverged.push('confidence');
+		}
+
+		if (diverged.length === 0) {
+			driftEl.addClass('im-drift-aligned');
+			driftEl.setText('Summary matches the latest checkpoint.');
+		} else {
+			driftEl.addClass('im-drift-diverged');
+			driftEl.setText(
+				`Summary diverges from the latest checkpoint: ${diverged.join(', ')}.`,
+			);
+		}
+	}
+}
