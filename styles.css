@@ -1,8 +1,201 @@
-/*
+.insightmesh-provenance {
+	padding: 0 var(--size-4-2);
+}
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
+.insightmesh-provenance h4 {
+	margin-bottom: var(--size-4-2);
+}
 
-If your plugin does not need CSS, delete this file.
+.insightmesh-provenance .im-page-title {
+	font-weight: var(--font-bold);
+	margin-bottom: var(--size-4-2);
+}
 
-*/
+.insightmesh-provenance .im-empty {
+	color: var(--text-muted);
+}
+
+.insightmesh-provenance .im-summary {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: var(--size-2-1) var(--size-4-2);
+	margin: 0;
+}
+
+.insightmesh-provenance .im-summary dt {
+	color: var(--text-muted);
+}
+
+.insightmesh-provenance .im-summary dd {
+	margin: 0;
+	word-break: break-word;
+}
+
+.insightmesh-provenance .im-checkpoint-info {
+	margin-top: var(--size-4-3);
+}
+
+.insightmesh-provenance .im-checkpoint-time {
+	color: var(--text-muted);
+	margin-bottom: var(--size-2-2);
+}
+
+.insightmesh-provenance .im-drift {
+	padding: var(--size-4-2);
+	border-radius: var(--radius-s);
+	background: var(--background-secondary);
+}
+
+.insightmesh-provenance .im-drift-aligned {
+	color: var(--text-muted);
+}
+
+.insightmesh-provenance .im-drift-diverged {
+	border-left: 3px solid var(--text-warning);
+}
+
+.insightmesh-provenance .im-error {
+	color: var(--text-error);
+}
+
+.insightmesh-provenance .im-open-checkpoint {
+	margin: var(--size-2-3) 0;
+}
+
+.insightmesh-provenance .im-checkpoint-list {
+	margin-top: var(--size-4-3);
+}
+
+.insightmesh-provenance .im-field-label {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	margin-bottom: var(--size-2-1);
+}
+
+.insightmesh-provenance .im-checkpoint-items {
+	margin: 0;
+	padding-left: var(--size-4-4);
+}
+
+/* Action links rendered as buttons so they are keyboard-reachable (FR-021).
+   Scoped under the container classes to out-specify Obsidian's button styles. */
+.insightmesh-provenance button.im-link-button,
+.insightmesh-checkpoint-detail button.im-link-button {
+	background: none;
+	border: none;
+	box-shadow: none;
+	padding: 0;
+	margin: 0;
+	width: auto;
+	height: auto;
+	font: inherit;
+	line-height: var(--line-height-tight);
+	color: var(--link-color);
+	cursor: pointer;
+	text-align: left;
+}
+
+.insightmesh-provenance button.im-link-button:hover,
+.insightmesh-checkpoint-detail button.im-link-button:hover {
+	text-decoration: underline;
+}
+
+.insightmesh-provenance .im-checkpoint-items li {
+	margin-bottom: var(--size-2-2);
+}
+
+.insightmesh-provenance .im-compare {
+	margin-top: var(--size-4-3);
+}
+
+.im-diff {
+	white-space: pre-wrap;
+	word-break: break-word;
+	font-size: var(--font-ui-smaller);
+	margin: 0;
+}
+
+.im-diff .im-diff-add {
+	color: var(--text-success);
+}
+
+.im-diff .im-diff-del {
+	color: var(--text-error);
+}
+
+.im-diff .im-diff-ctx {
+	color: var(--text-muted);
+}
+
+.insightmesh-diff h3 {
+	margin-top: 0;
+}
+
+.insightmesh-raw h3 {
+	margin-top: 0;
+}
+
+.insightmesh-raw .im-raw {
+	white-space: pre-wrap;
+	word-break: break-word;
+	max-height: 60vh;
+	overflow: auto;
+	font-size: var(--font-ui-smaller);
+}
+
+.insightmesh-checkpoint-detail .im-cp-meta,
+.insightmesh-checkpoint-detail .im-decision-meta,
+.insightmesh-checkpoint-detail .im-signals {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: var(--size-2-1) var(--size-4-2);
+	margin: 0 0 var(--size-4-2) 0;
+}
+
+.insightmesh-checkpoint-detail dt {
+	color: var(--text-muted);
+}
+
+.insightmesh-checkpoint-detail dd {
+	margin: 0;
+	word-break: break-word;
+}
+
+.insightmesh-checkpoint-detail .im-decision {
+	padding: var(--size-4-2) 0;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.insightmesh-checkpoint-detail .im-field-label {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	margin: var(--size-4-2) 0 var(--size-2-1) 0;
+}
+
+.insightmesh-checkpoint-detail .im-rationale {
+	margin-bottom: var(--size-4-2);
+}
+
+.insightmesh-checkpoint-detail .im-links {
+	margin-top: var(--size-4-3);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--size-4-2);
+}
+
+.insightmesh-checkpoint-detail .im-link {
+	cursor: pointer;
+}
+
+.insightmesh-checkpoint-detail .im-link-disabled {
+	color: var(--text-faint);
+}
+
+.insightmesh-checkpoint-detail .im-empty {
+	color: var(--text-muted);
+}
