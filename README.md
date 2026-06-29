@@ -63,7 +63,14 @@ Pages without a `provenance:` block show a clear empty state.
 
 The plugin never writes to, modifies, creates, deletes, stages, or commits any file in your vault or in the provenance history. There is no UI action anywhere that mutates anything.
 
-The snapshot diff is the only feature that reaches outside the Vault API: it runs the system `git` binary (via Node `child_process`) to read two recorded revisions of a page from the shadow repository. This is read-only (only `git log` and `git show`), desktop only (the plugin is `isDesktopOnly` and each call is guarded), and degrades to a clear message when git is unavailable. Bundling a JavaScript git implementation was rejected to keep the plugin small.
+The snapshot diff is the only feature that reaches outside the Vault API: it runs the system `git` binary to read two recorded revisions of a page from the shadow repository. The community plugin directory flags this as a shell-execution capability; in practice it is tightly bounded:
+
+- Read-only: only `git log` and `git show` run. Nothing is ever written, staged, or committed.
+- No shell: git is invoked directly with a fixed argument list (Node's `execFile`, not a shell command string), so the plugin cannot run arbitrary commands and there is no command-injection surface.
+- Desktop only and guarded: every call is behind a filesystem-adapter check, which is why the plugin is `isDesktopOnly`. If git is unavailable the diff degrades to a clear message and the rest of the plugin works normally.
+- Small by choice: bundling a JavaScript git implementation was rejected to keep the plugin lightweight.
+
+The plugin makes no network requests and contains no telemetry. Everything it reads stays on your machine.
 
 ## Compatibility
 
