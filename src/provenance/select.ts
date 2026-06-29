@@ -32,3 +32,13 @@ export function sortTouchesByTime(touches: CheckpointTouch[]): CheckpointTouch[]
 		a.checkpoint.timestamp.localeCompare(b.checkpoint.timestamp),
 	);
 }
+
+// The two most recent revision hashes to diff (newest first); null when fewer
+// than two revisions exist (FR-011).
+export function pickAdjacentHashes(hashes: string[]): [string, string] | null {
+	const [newHash, oldHash] = hashes;
+	if (newHash === undefined || oldHash === undefined) {
+		return null;
+	}
+	return [newHash, oldHash];
+}

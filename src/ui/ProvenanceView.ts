@@ -7,8 +7,10 @@ import {
 	scanCheckpointsTouchingPage,
 } from '../provenance/history';
 import { findDecisionForPage } from '../provenance/select';
+import { getAdjacentSnapshots } from '../provenance/snapshots';
 import { capitalize, formatTimestamp } from '../provenance/format';
 import { CheckpointDetailModal } from './CheckpointDetail';
+import { DiffModal, renderDiff } from './DiffView';
 
 export const PROVENANCE_VIEW_TYPE = 'insightmesh-provenance-view';
 
@@ -77,6 +79,48 @@ export class ProvenanceView extends ItemView {
 		const listEl = root.createDiv({ cls: 'im-checkpoint-list' });
 		listEl.setText('Loading checkpoints...');
 		void this.renderCheckpointList(listEl, file.path, token);
+
+		this.renderCompare(root, file.basename);
+	}
+
+	private renderCompare(root: HTMLElement, pageBasename: string): void {
+		const section = root.createDiv({ cls: 'im-compare' });
+		const button = section.createEl('button', {
+			cls: 'im-compare-btn',
+			text: 'Compare adjacent versions',
+		});
+		const output = section.createDiv({ cls: 'im-compare-output' });
+		button.addEventListener('click', () => {
+			void this.runCompare(output, pageBasename);
+		});
+	}
+
+	private async runCompare(
+		output: HTMLElement,
+		pageBasename: string,
+	): Promise<void> {
+		output.empty();
+		output.setText('Comparing...');
+		const pair = await getAdjacentSnapshots(
+			this.app,
+			this.plugin.settings.historyPath,
+			pageBasename,
+		);
+		output.empty();
+
+		if (!pair.available || pair.oldText === undefined || pair.newText === undefined) {
+			output.createEl('p', {
+				cls: 'im-empty',
+				text: pair.reason ?? 'Nothing to compare yet.',
+			});
+			return;
+		}
+
+		if (this.plugin.settings.diffDisplay === 'modal') {
+			new DiffModal(this.app, pair.oldText, pair.newText).open();
+		} else {
+			renderDiff(output, pair.oldText, pair.newText);
+		}
 	}
 
 	private async renderCheckpointList(

@@ -83,6 +83,33 @@
 	cursor: pointer;
 }
 
+.insightmesh-provenance .im-compare {
+	margin-top: var(--size-4-3);
+}
+
+.im-diff {
+	white-space: pre-wrap;
+	word-break: break-word;
+	font-size: var(--font-ui-smaller);
+	margin: 0;
+}
+
+.im-diff .im-diff-add {
+	color: var(--text-success);
+}
+
+.im-diff .im-diff-del {
+	color: var(--text-error);
+}
+
+.im-diff .im-diff-ctx {
+	color: var(--text-muted);
+}
+
+.insightmesh-diff h3 {
+	margin-top: 0;
+}
+
 .insightmesh-checkpoint-detail .im-cp-meta,
 .insightmesh-checkpoint-detail .im-decision-meta,
 .insightmesh-checkpoint-detail .im-signals {

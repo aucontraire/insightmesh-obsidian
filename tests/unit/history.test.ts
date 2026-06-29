@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
 	checkpointTouchesPage,
 	findDecisionForPage,
+	pickAdjacentHashes,
 	sortTouchesByTime,
 	CheckpointTouch,
 } from '../../src/provenance/select';
@@ -70,5 +71,16 @@ describe('sortTouchesByTime', () => {
 		expect(sorted.map((t) => t.checkpoint.checkpoint_id)).toEqual(['cp-001', 'cp-002']);
 		// input not mutated
 		expect(touches[0]?.checkpoint.checkpoint_id).toBe('cp-002');
+	});
+});
+
+describe('pickAdjacentHashes', () => {
+	it('returns the two newest hashes (newest first)', () => {
+		expect(pickAdjacentHashes(['h2', 'h1', 'h0'])).toEqual(['h2', 'h1']);
+	});
+
+	it('returns null when fewer than two revisions exist', () => {
+		expect(pickAdjacentHashes(['h0'])).toBe(null);
+		expect(pickAdjacentHashes([])).toBe(null);
 	});
 });
