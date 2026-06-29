@@ -57,3 +57,62 @@
 .insightmesh-provenance .im-error {
 	color: var(--text-error);
 }
+
+.insightmesh-provenance .im-open-checkpoint {
+	margin: var(--size-2-3) 0;
+}
+
+.insightmesh-checkpoint-detail .im-cp-meta,
+.insightmesh-checkpoint-detail .im-decision-meta,
+.insightmesh-checkpoint-detail .im-signals {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: var(--size-2-1) var(--size-4-2);
+	margin: 0 0 var(--size-4-2) 0;
+}
+
+.insightmesh-checkpoint-detail dt {
+	color: var(--text-muted);
+}
+
+.insightmesh-checkpoint-detail dd {
+	margin: 0;
+	word-break: break-word;
+}
+
+.insightmesh-checkpoint-detail .im-decision {
+	padding: var(--size-4-2) 0;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.insightmesh-checkpoint-detail .im-field-label {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	margin: var(--size-4-2) 0 var(--size-2-1) 0;
+}
+
+.insightmesh-checkpoint-detail .im-rationale {
+	margin-bottom: var(--size-4-2);
+}
+
+.insightmesh-checkpoint-detail .im-links {
+	margin-top: var(--size-4-3);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--size-4-2);
+}
+
+.insightmesh-checkpoint-detail .im-link {
+	cursor: pointer;
+}
+
+.insightmesh-checkpoint-detail .im-link-disabled {
+	color: var(--text-faint);
+}
+
+.insightmesh-checkpoint-detail .im-empty {
+	color: var(--text-muted);
+}

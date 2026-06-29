@@ -4,6 +4,7 @@ import { ProvenanceSummary } from '../provenance/contract';
 import { isProvenanceSummary } from '../provenance/guards';
 import { findDecisionForPage, readCheckpoint } from '../provenance/history';
 import { capitalize, formatTimestamp } from '../provenance/format';
+import { CheckpointDetailModal } from './CheckpointDetail';
 
 export const PROVENANCE_VIEW_TYPE = 'insightmesh-provenance-view';
 
@@ -115,6 +116,14 @@ export class ProvenanceView extends ItemView {
 		el.createEl('div', {
 			cls: 'im-checkpoint-time',
 			text: `Latest checkpoint: ${formatTimestamp(checkpoint.timestamp)}`,
+		});
+
+		const openButton = el.createEl('button', {
+			cls: 'im-open-checkpoint',
+			text: 'Open latest checkpoint',
+		});
+		openButton.addEventListener('click', () => {
+			new CheckpointDetailModal(this.plugin, checkpoint, pagePath).open();
 		});
 
 		const decision = findDecisionForPage(checkpoint, pagePath);
