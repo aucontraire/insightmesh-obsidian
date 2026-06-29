@@ -3,7 +3,7 @@
 	"name": "InsightMesh Viewer",
 	"version": "0.3.0",
 	"minAppVersion": "1.7.2",
-	"description": "Read-only viewer for InsightMesh provenance: the conversations, checkpoints, decisions, and diffs behind each generated wiki page.",
+	"description": "Browse InsightMesh provenance read-only: the conversations, checkpoints, decisions, and diffs behind each generated wiki page.",
 	"author": "aucontraire",
 	"authorUrl": "https://github.com/aucontraire",
 	"isDesktopOnly": true
