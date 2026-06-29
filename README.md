@@ -35,7 +35,9 @@ Pages without a `provenance:` block show a clear empty state.
 
 ## Read-only by design
 
-The plugin never writes to, modifies, creates, deletes, stages, or commits any file in your vault or in the provenance history. Access to the shadow repository uses read-only git operations only. There is no UI action anywhere that mutates anything.
+The plugin never writes to, modifies, creates, deletes, stages, or commits any file in your vault or in the provenance history. There is no UI action anywhere that mutates anything.
+
+The snapshot diff is the only feature that reaches outside the Vault API: it runs the system `git` binary (via Node `child_process`) to read two recorded revisions of a page from the shadow repository. This is read-only (only `git log` and `git show`), desktop only (the plugin is `isDesktopOnly` and each call is guarded), and degrades to a clear message when git is unavailable. Bundling a JavaScript git implementation was rejected to keep the plugin small.
 
 ## Compatibility
 

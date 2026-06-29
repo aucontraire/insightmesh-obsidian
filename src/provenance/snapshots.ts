@@ -1,3 +1,15 @@
+// Snapshot history access.
+//
+// This module deliberately uses Node's child_process to run the system `git`
+// binary. That is a documented deviation from the Obsidian guideline to prefer
+// the Vault API, justified and bounded as follows:
+// - Read-only: only `git log` and `git show` run; nothing is written, staged,
+//   or committed (Constitution principle I).
+// - Desktop only: the plugin is isDesktopOnly and every call is guarded by a
+//   FileSystemAdapter check; on any other adapter the diff degrades to a notice.
+// - The only alternative, bundling a JavaScript git implementation
+//   (isomorphic-git), was rejected for bundle size (Constitution principle IV).
+// See specs/001-mvp-viewer/research.md R1 and R8.
 import { execFile } from 'child_process';
 import { promisify } from 'util';
 import { App, FileSystemAdapter } from 'obsidian';
