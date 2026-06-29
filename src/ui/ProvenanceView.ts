@@ -2,7 +2,11 @@ import { ItemView, WorkspaceLeaf } from 'obsidian';
 import type InsightMeshViewerPlugin from '../main';
 import { ProvenanceSummary } from '../provenance/contract';
 import { isProvenanceSummary } from '../provenance/guards';
-import { findDecisionForPage, readCheckpoint } from '../provenance/history';
+import {
+	readCheckpoint,
+	scanCheckpointsTouchingPage,
+} from '../provenance/history';
+import { findDecisionForPage } from '../provenance/select';
 import { capitalize, formatTimestamp } from '../provenance/format';
 import { CheckpointDetailModal } from './CheckpointDetail';
 
@@ -69,6 +73,54 @@ export class ProvenanceView extends ItemView {
 		const checkpointEl = root.createDiv({ cls: 'im-checkpoint-info' });
 		checkpointEl.setText('Loading latest checkpoint...');
 		void this.renderCheckpointInfo(checkpointEl, provenance, file.path, token);
+
+		const listEl = root.createDiv({ cls: 'im-checkpoint-list' });
+		listEl.setText('Loading checkpoints...');
+		void this.renderCheckpointList(listEl, file.path, token);
+	}
+
+	private async renderCheckpointList(
+		el: HTMLElement,
+		pagePath: string,
+		token: number,
+	): Promise<void> {
+		const touches = await scanCheckpointsTouchingPage(
+			this.app,
+			this.plugin.settings.historyPath,
+			pagePath,
+		);
+		if (token !== this.renderToken) {
+			return;
+		}
+
+		el.empty();
+		el.createEl('div', { cls: 'im-field-label', text: 'Checkpoints' });
+		if (touches.length === 0) {
+			el.createEl('p', {
+				cls: 'im-empty',
+				text: 'No checkpoints reference this page.',
+			});
+			return;
+		}
+
+		const list = el.createEl('ul', { cls: 'im-checkpoint-items' });
+		for (const touch of touches) {
+			const item = list.createEl('li');
+			const link = item.createEl('a', {
+				cls: 'im-checkpoint-link',
+				text: `${touch.checkpoint.checkpoint_id} (${formatTimestamp(
+					touch.checkpoint.timestamp,
+				)})`,
+			});
+			link.addEventListener('click', (evt) => {
+				evt.preventDefault();
+				new CheckpointDetailModal(
+					this.plugin,
+					touch.checkpoint,
+					pagePath,
+				).open();
+			});
+		}
 	}
 
 	private renderSummary(root: HTMLElement, summary: ProvenanceSummary): void {

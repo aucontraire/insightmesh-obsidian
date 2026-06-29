@@ -62,6 +62,27 @@
 	margin: var(--size-2-3) 0;
 }
 
+.insightmesh-provenance .im-checkpoint-list {
+	margin-top: var(--size-4-3);
+}
+
+.insightmesh-provenance .im-field-label {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	margin-bottom: var(--size-2-1);
+}
+
+.insightmesh-provenance .im-checkpoint-items {
+	margin: 0;
+	padding-left: var(--size-4-4);
+}
+
+.insightmesh-provenance .im-checkpoint-link {
+	cursor: pointer;
+}
+
 .insightmesh-checkpoint-detail .im-cp-meta,
 .insightmesh-checkpoint-detail .im-decision-meta,
 .insightmesh-checkpoint-detail .im-signals {

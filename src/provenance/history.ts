@@ -1,6 +1,11 @@
 import { App, normalizePath } from 'obsidian';
-import { CheckpointRecord, EditorDecision } from './contract';
+import { CheckpointRecord } from './contract';
 import { parseCheckpoint, ParseResult } from './guards';
+import {
+	CheckpointTouch,
+	checkpointTouchesPage,
+	sortTouchesByTime,
+} from './select';
 
 // Vault-relative, normalized path to the configured provenance history.
 export function resolveHistoryDir(historyPath: string): string {
@@ -35,14 +40,33 @@ export async function readCheckpoint(
 	return parseCheckpoint(raw);
 }
 
-// The decision (if any) within a checkpoint that references the given page.
-export function findDecisionForPage(
-	checkpoint: CheckpointRecord,
+// Scan every conversation group under <history>/checkpoints/ and return the
+// checkpoints whose decisions reference the page, time-ordered (FR-008, FR-009).
+// Read-only: only lists and reads.
+export async function scanCheckpointsTouchingPage(
+	app: App,
+	historyPath: string,
 	pagePath: string,
-): EditorDecision | null {
-	return (
-		checkpoint.editor.decisions.find(
-			(decision) => decision.file === pagePath,
-		) ?? null
-	);
+): Promise<CheckpointTouch[]> {
+	const checkpointsDir = normalizePath(`${resolveHistoryDir(historyPath)}/checkpoints`);
+	if (!(await app.vault.adapter.exists(checkpointsDir))) {
+		return [];
+	}
+
+	const touches: CheckpointTouch[] = [];
+	const groups = await app.vault.adapter.list(checkpointsDir);
+	for (const groupDir of groups.folders) {
+		const entries = await app.vault.adapter.list(groupDir);
+		for (const filePath of entries.files) {
+			if (!filePath.endsWith('.json')) {
+				continue;
+			}
+			const result = await readCheckpoint(app, filePath);
+			if (result.ok && result.value && checkpointTouchesPage(result.value, pagePath)) {
+				touches.push({ checkpoint: result.value, path: filePath });
+			}
+		}
+	}
+
+	return sortTouchesByTime(touches);
 }
